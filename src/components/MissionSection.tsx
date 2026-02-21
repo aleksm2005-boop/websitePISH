@@ -1,0 +1,78 @@
+import { motion } from "framer-motion";
+
+const metrics = [
+  { value: "7000+", label: "кв.м. производственных площадей" },
+  { value: "50+",   label: "выполненных проектов" },
+  { value: ">15",   label: "лет опыта разработок" },
+];
+
+export default function MissionSection() {
+  return (
+    <section id="mission" className="py-24 relative overflow-hidden">
+      <div className="container mx-auto px-6 relative z-10">
+        {/* Heading */}
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+        >
+          <p className="section-label">О компании</p>
+          <h2 className="section-title">
+            Переходим к новым вершинам
+          </h2>
+          <motion.p
+            className="max-w-2xl mx-auto text-base md:text-lg text-white leading-relaxed"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          >
+            НПО «Моторы будущего» — научно-производственное объединение, появившееся в ходе развития ПИШ «Моторы будущего».
+          </motion.p>
+        </motion.div>
+
+        {/* 3 metrics — text on background, dividers between */}
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-3 mb-20 divide-y md:divide-y-0 md:divide-x divide-white/20"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          {metrics.map((m, i) => (
+            <motion.div
+              key={m.label}
+              className="py-8 md:py-0 md:px-8 flex flex-col gap-3 md:items-center md:text-center first:pt-0 last:pb-0 md:first:pl-0 md:last:pr-0"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
+            >
+              <div className="stat-value text-4xl">{m.value}</div>
+              <div className="text-sm text-white leading-snug">{m.label}</div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* R&D block - text on background with dividers */}
+        <motion.div
+          className="text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
+          <h3 className="text-2xl md:text-4xl font-tech font-bold text-white mb-6">
+            R&D и производство
+          </h3>
+          <div className="w-16 h-px bg-white/20 mx-auto mb-6" />
+          <p className="max-w-xl mx-auto text-base md:text-lg text-white leading-relaxed">
+            Собственные КБ. Проектирование от идеи до чертежа и серийного производства.
+          </p>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

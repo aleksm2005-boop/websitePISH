@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Северное сияние и Молнии</title>
+    <style>
+        /* Сбрасываем отступы и скрываем полосы прокрутки */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Канвас будет занимать весь экран */
+        #bg-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Стили для контента поверх фона (для примера) */
+        .content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            pointer-events: none; /* Чтобы клики проходили сквозь текст к фону, если нужно */
+            text-shadow: 0 0 20px rgba(0, 150, 255, 0.8);
+        }
+
+        .content h1 {
+            font-size: 4rem;
+            margin: 0;
+            letter-spacing: 5px;
+            font-weight: 300;
+        }
+        
+        .content p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            font-weight: 300;
+            color: #b3d4ff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Холст для анимации -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Пример контента вашего сайта -->
+    <div class="content">
+        <h1>AURORA</h1>
+        <p>Анимированный фон для вашего проекта</p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let time = 0;
+
+        // Функция для подгонки размера канваса под размер окна
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        // === СБАЛАНСИРОВАННАЯ ЛОГИКА ТУМАННОСТЕЙ И МОЛНИЙ ===
+
+        class Nebula {
+            constructor(isInitial = false, index = 0, total = 1) {
+                this.init(isInitial, index, total);
+                
+                // Если это начальная генерация, делаем так, чтобы туманности уже были на разных стадиях жизни
+                if (isInitial) {
+                    // Распределяем их жизненный цикл равномерно, чтобы они не умирали одновременно
+                    this.life = (index / total) * this.maxLife;
+                    this.fogAlpha = 1;
+                    this.phase = 'active';
+                    // При старте молнии не показываем, чтобы не было сразу множества вспышек
+                    this.lightningLife = 0; 
+                }
+            }
+
+            init(isInitial = false, index = 0, total = 1) {
+                // Теперь туманности рождаются в случайных местах немного за краями или на экране
+                this.x = width * -0.1 + Math.random() * width * 1.2;
+                this.y = height * -0.1 + Math.random() * height * 1.2;
+
+                // Направление дрейфа: направляем их преимущественно к центру экрана, чтобы они не улетали в пустоту
+                let centerX = width / 2;
+                let centerY = height / 2;
+                let angleToCenter = Math.atan2(centerY - this.y, centerX - this.x);
+                let angle = angleToCenter + (Math.random() - 0.5) * 2; // Добавляем хаотичности в угол
+                
+                let speed = Math.random() * 0.15 + 0.05; 
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+
+                // Генерация сгустков тумана
+                this.clouds = [];
+                let numClouds = 6 + Math.floor(Math.random() * 4);
+                for (let i = 0; i < numClouds; i++) {
+                    // Баланс цветов: ~55% темно-синих, ~30% черных поглощающих, ~15% красных (красных стало чуть больше)
+                    let randType = Math.random();
+                    let type = 'blue';
+                    if (randType > 0.85) type = 'red';
+                    else if (randType > 0.55) type = 'dark'; 
+
+                    this.clouds.push({
+                        angle: Math.random() * Math.PI * 2, 
+                        dist: Math.random() * 250, 
+                        speed: (Math.random() - 0.5) * 0.01, 
+                        radius: 300 + Math.random() * 500, 
+                        type: type,
+                        pulseOffset: Math.random() * Math.PI * 2 
+                    });
+                }
+
+                // Жизненный цикл туманности (туман живет долго)
+                this.life = 0;
+                this.maxLife = 1200 + Math.random() * 1200; // От 20 до 40 секунд при 60fps
+                this.fogAlpha = 0; // Начинает полностью прозрачной
+                this.phase = 'in'; // 'in' (проявляется), 'active' (живет), 'out' (исчезает)
+
+                // Параметры молнии: рождается вместе с туманностью, но умирает сильно раньше
+                this.lightningLife = 1.0; 
+                this.generateLightning();
+            }
+
+            generateLightning() {
+                // Генерируем резкий, ветвистый путь молнии в центре
+                this.lightningPath = [];
+                let currX = 0, currY = 0;
+                this.lightningPath.push({ x: currX, y: currY });
+                
+                let angle = Math.random() * Math.PI * 2;
+                let steps = 6 + Math.floor(Math.random() * 5);
+                
+                for (let i = 0; i < steps; i++) {
+                    let stepAngle = angle + (Math.random() - 0.5) * 1.5;
+                    let dist = 40 + Math.random() * 60;
+                    currX += Math.cos(stepAngle) * dist;
+                    currY += Math.sin(stepAngle) * dist;
+                    this.lightningPath.push({ x: currX, y: currY });
+                }
+            }
+
+            update() {
+                // Дрейф
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Вращение сгустков
+                for (let c of this.clouds) {
+                    c.angle += c.speed;
+                }
+
+                // Логика жизни тумана (плавное появление и затухание)
+                if (this.phase === 'in') {
+                    this.fogAlpha += 0.005; // Чуть быстрее появляется
+                    if (this.fogAlpha >= 1) {
+                        this.fogAlpha = 1;
+                        this.phase = 'active';
+                    }
+                } else if (this.phase === 'active') {
+                    this.life++;
+                    
+                    // Проверка выхода далеко за пределы экрана
+                    let margin = 400; 
+                    let outOfBounds = (this.x < -margin || this.x > width + margin || this.y < -margin || this.y > height + margin);
+
+                    if (this.life >= this.maxLife || outOfBounds) {
+                        this.phase = 'out';
+                    }
+                } else if (this.phase === 'out') {
+                    this.fogAlpha -= 0.004; // Медленно растворяется
+                    if (this.fogAlpha <= 0) {
+                        this.init(); // Перерождается в новом месте
+                    }
+                }
+
+                // Логика жизни молнии (исчезает очень быстро по сравнению с туманом)
+                if (this.lightningLife > 0) {
+                    this.lightningLife -= 0.005; // Молния потухнет примерно за 3 секунды
+                    if (this.lightningLife < 0) this.lightningLife = 0;
+                }
+            }
+
+            draw(ctx, time) {
+                if (this.fogAlpha <= 0) return;
+
+                // 1. Отрисовка газовых облаков туманности
+                for (let c of this.clouds) {
+                    let cx = this.x + Math.cos(c.angle) * c.dist;
+                    let cy = this.y + Math.sin(c.angle) * c.dist;
+                    
+                    let pulse = Math.sin(time * 0.5 + c.pulseOffset);
+                    ctx.beginPath();
+                    let grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, c.radius);
+
+                    if (c.type === 'dark') {
+                        // Черные облака для глубины
+                        ctx.globalCompositeOperation = 'source-over';
+                        let alpha = (0.5 + 0.3 * pulse) * this.fogAlpha; 
+                        
+                        grad.addColorStop(0, `rgba(0, 0, 0, ${alpha})`);
+                        grad.addColorStop(0.5, `rgba(0, 0, 0, ${alpha * 0.5})`);
+                        grad.addColorStop(1, `rgba(0, 0, 0, 0)`);
+                    } else {
+                        // Цветные облака
+                        ctx.globalCompositeOperation = 'screen';
+                        // Снижена базовая интенсивность для затемнения центров
+                        let baseIntensity = (0.1 + 0.05 * pulse) * this.fogAlpha; 
+
+                        let r, g, b;
+                        if (c.type === 'blue') {
+                            // Темно-синий (значительно затемнен)
+                            r = 3; g = 15; b = 90; 
+                        } else {
+                            // Редкий бордово-красный
+                            r = 150; g = 10; b = 30; 
+                        }
+
+                        // Если молния жива, она немного подсвечивает туман изнутри
+                        if (this.lightningLife > 0) {
+                            baseIntensity += 0.08 * this.lightningLife * this.fogAlpha; // Чуть меньше яркости от молнии
+                            r += 20 * this.lightningLife;
+                            g += 20 * this.lightningLife;
+                            b += 50 * this.lightningLife;
+                        }
+
+                        r = Math.min(255, Math.floor(r));
+                        g = Math.min(255, Math.floor(g));
+                        b = Math.min(255, Math.floor(b));
+
+                        grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${baseIntensity})`);
+                        grad.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, ${baseIntensity * 0.4})`);
+                        grad.addColorStop(1, `rgba(0, 0, 0, 0)`);
+                    }
+
+                    ctx.arc(cx, cy, c.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                }
+
+                // 2. Отрисовка самой молнии (ядра) - появляется вместе с туманом и исчезает
+                if (this.lightningLife > 0 && this.lightningPath.length > 0) {
+                    ctx.globalCompositeOperation = 'screen';
+                    
+                    // Эффект легкого мерцания (стробоскопа) молнии
+                    let flicker = Math.random() > 0.2 ? this.lightningLife : this.lightningLife * 0.3;
+                    let boltAlpha = flicker * this.fogAlpha; // Зависит от прозрачности тумана
+                    
+                    if (boltAlpha > 0.01) {
+                        ctx.beginPath();
+                        for (let i = 0; i < this.lightningPath.length; i++) {
+                            let pt = this.lightningPath[i];
+                            let px = this.x + pt.x;
+                            let py = this.y + pt.y;
+                            
+                            if (i === 0) ctx.moveTo(px, py);
+                            else ctx.lineTo(px, py);
+                        }
+
+                        // Внешнее свечение молнии (голубоватое)
+                        ctx.strokeStyle = `rgba(50, 100, 255, ${boltAlpha * 0.6})`; 
+                        ctx.lineWidth = 2 + Math.random() * 2;
+                        ctx.shadowBlur = 15;
+                        ctx.shadowColor = `rgba(50, 100, 255, ${boltAlpha})`;
+                        ctx.stroke();
+
+                        // Яркая сердцевина (белая)
+                        ctx.strokeStyle = `rgba(200, 230, 255, ${boltAlpha})`; 
+                        ctx.lineWidth = 1;
+                        ctx.shadowBlur = 0;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Увеличиваем количество туманностей до 8 для плотного покрытия
+        // Передаем индекс, чтобы равномерно распределить их жизненный цикл
+        const nebulae = [];
+        const NUM_NEBULAE = 8;
+        for(let i = 0; i < NUM_NEBULAE; i++) {
+            nebulae.push(new Nebula(true, i, NUM_NEBULAE));
+        }
+
+        function animate() {
+            // Кадрово заливаем фон чистым черным цветом
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = '#000000'; 
+            ctx.fillRect(0, 0, width, height);
+            
+            // Отрисовка всех туманностей
+            for (let nebula of nebulae) {
+                nebula.update();
+                nebula.draw(ctx, time);
+            }
+
+            time += 0.015;
+            requestAnimationFrame(animate);
+        }
+
+        // Запуск анимации
+        animate();
+    </script>
+</body>
+</html>
