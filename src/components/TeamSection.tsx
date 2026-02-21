@@ -44,7 +44,7 @@ export default function TeamSection() {
               <p className="text-sm text-muted-foreground uppercase tracking-widest font-tech mb-2">Руководитель НПО</p>
               <h3 className="text-2xl md:text-3xl font-tech font-bold text-white mb-2">Охотников Максим Валерьевич</h3>
               <p className="section-desc mt-0 mb-6">
-                Более 25 лет в области электроэнергетики и силовой электроники. Автор более 80 научных публикаций и 35 патентов. Руководитель федеральных НИОКР по программе ПИШ «Моторы будущего».
+                Более 25 лет в области электроэнергетики и силовой электроники. Автор более 80 научных публикаций и 35 патентов. Руководитель федеральных НИОКР НПО «Моторы будущего».
               </p>
               <div className="flex flex-wrap gap-3 justify-center md:justify-start">
                 <a href="https://t.me/" target="_blank" rel="noopener noreferrer" className="btn-primary text-[10px] px-5 py-2.5">

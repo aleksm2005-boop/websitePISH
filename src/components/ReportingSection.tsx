@@ -10,9 +10,9 @@ const kpis = [
 ];
 
 const milestones = [
-  { year: "2022", title: "Создание ПИШ «Моторы будущего»",          text: "Победа в федеральном конкурсе Минобрнауки РФ. Выделение 1,8 млрд руб. на развитие." },
+  { year: "2022", title: "Создание «Моторы будущего»",               text: "Победа в федеральном конкурсе Минобрнауки РФ. Выделение 1,8 млрд руб. на развитие." },
   { year: "2023", title: "Запуск инжинирингового центра",            text: "Открытие производственных и испытательных площадок, линии SMT, безэховой камеры." },
-  { year: "2024", title: "Основание НПО «Моторы будущего»",         text: "Выделение НПО как самостоятельной ветви. Подписание первых коммерческих договоров." },
+  { year: "2024", title: "Основание НПО «Моторы будущего»",         text: "Выделение НПО как самостоятельной структуры. Подписание первых коммерческих договоров." },
   { year: "2025", title: "Серийное производство ДАТ-72",            text: "Поставка первой партии тяговых двигателей для трамваев Москвы и Санкт-Петербурга." },
   { year: "2026", title: "Масштабирование и новые направления",     text: "Выход на рынок авиационных компонентов. Партнёрство с ОДК по программе ПД-35." },
 ];
@@ -32,7 +32,7 @@ export default function ReportingSection() {
           <p className="section-label">Прозрачность деятельности</p>
           <h2 className="section-title">Результаты и показатели</h2>
           <p className="section-desc max-w-2xl mx-auto">
-            Ключевые показатели эффективности НПО «Моторы будущего» в рамках федерального проекта по развитию передовых инженерных школ
+            Ключевые показатели эффективности НПО «Моторы будущего» в рамках федерального проекта
           </p>
         </motion.div>
 
@@ -115,12 +115,12 @@ export default function ReportingSection() {
           <div className="flex-1">
             <h4 className="font-bold text-white mb-1 text-lg">Государственная отчётность</h4>
             <p className="text-base text-muted-foreground leading-relaxed">
-              НПО «Моторы будущего» ежеквартально предоставляет отчёты в Минобрнауки РФ в рамках программы ПИШ.
+              НПО «Моторы будущего» ежеквартально предоставляет отчёты в Минобрнауки РФ.
             </p>
           </div>
           <div className="flex-shrink-0 flex items-center gap-2 px-4 py-2 border border-white/10 rounded-full">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            <span className="text-xs font-tech text-white uppercase tracking-wider">В соответствии с ФП</span>
+            <span className="text-xs font-tech text-white uppercase tracking-wider">Актуально</span>
           </div>
         </motion.div>
       </div>

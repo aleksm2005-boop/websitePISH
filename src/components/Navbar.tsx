@@ -7,6 +7,7 @@ const navLinks = [
   { href: "#labs",      label: "Производство" },
   { href: "#licenses",  label: "Лицензии" },
   { href: "#team",      label: "Команда" },
+  { href: "#reporting", label: "Отчётность" },
   { href: "#partners",  label: "Партнёры" },
   { href: "#contacts",  label: "Контакты" },
 ];

@@ -4,6 +4,7 @@ const metrics = [
   { value: "7000+", label: "кв.м. производственных площадей" },
   { value: "50+",   label: "выполненных проектов" },
   { value: ">15",   label: "лет опыта разработок" },
+  { value: "100%",  label: "уникальные авторские решения" },
 ];
 
 export default function MissionSection() {
@@ -29,13 +30,13 @@ export default function MissionSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            НПО «Моторы будущего» — научно-производственное объединение, появившееся в ходе развития ПИШ «Моторы будущего».
+            НПО «Моторы будущего» — научно-производственное объединение, специализирующееся на разработке и производстве электрических машин нового поколения.
           </motion.p>
         </motion.div>
 
         {/* 3 metrics — text on background, dividers between */}
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 mb-20 divide-y md:divide-y-0 md:divide-x divide-white/20"
+          className="grid grid-cols-2 md:grid-cols-4 mb-20 divide-y-0 md:divide-x divide-white/20"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
