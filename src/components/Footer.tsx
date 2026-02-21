@@ -25,13 +25,17 @@ export default function Footer() {
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-muted-foreground">
           <div className="flex items-center gap-3">
             <span className="font-tech font-bold text-white text-sm">НПО «Моторы будущего»</span>
-            <span className="text-[11px] text-muted-foreground">Структура ПИШ УГНТУ • Минобрнауки РФ</span>
+            <span className="text-[11px] text-muted-foreground">Минобрнауки РФ</span>
           </div>
 
-          <p className="text-center text-[11px]">&copy; 2026 НПО «Моторы будущего». Все права защищены.</p>
+          <div className="text-center text-[11px] space-y-1">
+            <p>&copy; 2026 НПО «Моторы будущего». Все права защищены.</p>
+            <p>ИНН: XXXXXXXXXX &nbsp;|&nbsp; ОГРН: XXXXXXXXXXXXX</p>
+            <p>г. Уфа, ул. К. Маркса, 12/4</p>
+          </div>
 
           <div className="flex gap-5">
-            {["VK", "Telegram", "ПИШ «МБ»"].map((l) => (
+            {["VK", "Telegram", "НПО «МБ»"].map((l) => (
               <a key={l} href="#" className="hover:text-white transition-colors duration-200">{l}</a>
             ))}
           </div>
