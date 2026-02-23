@@ -24,7 +24,7 @@ export default function MissionSection() {
             Переходим к новым вершинам
           </h2>
           <motion.p
-            className="max-w-2xl mx-auto text-base md:text-lg text-white leading-relaxed"
+            className="section-desc max-w-2xl mx-auto"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}

@@ -76,10 +76,10 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="grid lg:grid-cols-5 gap-8 items-start"
+          className="grid lg:grid-cols-5 gap-8 items-stretch"
         >
           {/* Left info */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="lg:col-span-2 flex flex-col gap-6">
             <div className="glass-card p-6">
               <h3 className="text-base font-bold text-white mb-5 uppercase tracking-wider">Контакты</h3>
               <div className="space-y-4">
@@ -97,7 +97,7 @@ export default function ContactSection() {
             </div>
 
 
-            <div className="glass-card p-6">
+            <div className="glass-card p-6 flex-1 flex flex-col">
               <h3 className="text-base font-bold text-white mb-5 uppercase tracking-wider">Мессенджеры и каналы</h3>
               <div className="flex flex-col gap-3">
                 {qrCodes.map((q) => (
