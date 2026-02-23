@@ -145,7 +145,7 @@ export default function ProductsSection() {
                 </div>
 
                 <a href="#contacts" className="btn-primary inline-block w-fit text-center">
-                  Обсудить проект
+                  Запросить спецификацию
                 </a>
               </div>
             </motion.div>

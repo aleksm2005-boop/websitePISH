@@ -99,7 +99,7 @@ export default function ContactSection() {
 
             <div className="glass-card p-6 flex-1 flex flex-col">
               <h3 className="text-base font-bold text-white mb-5 uppercase tracking-wider">Мессенджеры и каналы</h3>
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-3 flex-1 justify-between">
                 {qrCodes.map((q) => (
                   <a
                     key={q.label}

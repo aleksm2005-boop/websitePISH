@@ -64,7 +64,7 @@ export default function Navbar() {
 
         {/* CTA */}
         <a href="#contacts" className="hidden sm:block btn-primary text-[10px] px-5 py-2.5 flex-shrink-0">
-          Обсудить проект
+          Связаться с нами
         </a>
 
         {/* Burger */}
@@ -99,7 +99,7 @@ export default function Navbar() {
                 </a>
               ))}
               <a href="#contacts" onClick={() => setOpen(false)} className="btn-primary text-center mt-2">
-                Обсудить проект
+                Связаться с нами
               </a>
             </div>
           </motion.div>
