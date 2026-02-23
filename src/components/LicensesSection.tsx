@@ -62,7 +62,7 @@ export default function LicensesSection() {
               <p className="section-desc mt-0 text-base">{lic.desc}</p>
 
               <a href="#contacts" className="btn-primary inline-block mt-6 text-center">
-                Просмотреть документ
+                Скачать документ
               </a>
             </motion.div>
           ))}

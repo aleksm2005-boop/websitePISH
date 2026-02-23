@@ -95,10 +95,10 @@ export default function LabsSection() {
       </div>
 
       {/* MTB subsection */}
-      <div className="py-20">
+      <div className="py-24">
         <div className="container mx-auto px-6">
           <motion.div
-            className="flex flex-col items-center text-center gap-6"
+            className="flex flex-col items-center text-center"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -111,8 +111,8 @@ export default function LabsSection() {
             <p className="section-desc max-w-2xl">
               Более 200 единиц высокоточного оборудования, сертифицированные испытательные стенды и уникальные лаборатории — всё для полного цикла разработки и производства.
             </p>
-            <a href="#contacts" className="btn-primary mt-4">
-              Ознакомиться с каталогом оборудования
+            <a href="#contacts" className="btn-primary mt-8">
+              Запросить каталог оборудования
             </a>
           </motion.div>
         </div>
