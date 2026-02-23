@@ -28,6 +28,9 @@ export default function TeamSection() {
           <h2 className="section-title">
             ВНЕДРЯЕМ ОПЫТ ДЛЯ ЛУЧШИХ РЕЗУЛЬТАТОВ
           </h2>
+          <p className="section-desc max-w-2xl mx-auto">
+            Высококвалифицированные специалисты с многолетним опытом в области электроэнергетики
+          </p>
         </motion.div>
 
         {/* Director card */}

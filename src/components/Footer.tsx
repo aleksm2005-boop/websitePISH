@@ -1,43 +1,102 @@
 export default function Footer() {
+  const navLinks = [
+    { label: "О компании", href: "#mission" },
+    { label: "Портфель", href: "#products" },
+    { label: "Производство", href: "#labs" },
+    { label: "Качество", href: "#licenses" },
+    { label: "Команда", href: "#team" },
+    { label: "Партнёры", href: "#partners" },
+    { label: "Отчётность", href: "#reporting" },
+    { label: "Контакты", href: "#contacts" },
+  ];
+
   const legalLinks = [
     { label: "Политика конфиденциальности", href: "#" },
     { label: "Политика cookie", href: "#" },
-    { label: "Ограничение ответственности", href: "#" },
     { label: "Обработка персональных данных", href: "#" },
+    { label: "Ограничение ответственности", href: "#" },
+    { label: "Антикоррупционная политика", href: "#" },
   ];
 
   return (
-    <footer className="border-t border-white/5">
-      <div className="border-b border-white/5 py-4">
+    <footer className="border-t border-white/5 relative z-10">
+      {/* Main footer */}
+      <div className="py-12">
         <div className="container mx-auto px-6">
-          <div className="flex flex-wrap gap-4 justify-center">
-            {legalLinks.map((l) => (
-              <a key={l.label} href={l.href}
-                className="text-[11px] text-muted-foreground/60 hover:text-muted-foreground transition-colors duration-200">
-                {l.label}
-              </a>
-            ))}
+          <div className="grid md:grid-cols-4 gap-10">
+            {/* Brand */}
+            <div className="md:col-span-1">
+              <span className="font-tech font-bold text-white text-base tracking-wide block mb-4">
+                НПО «Моторы будущего»
+              </span>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                Научно-производственное объединение, специализирующееся на разработке и производстве электрических машин нового поколения.
+              </p>
+              <div className="flex gap-4">
+                {["VK", "Telegram"].map((l) => (
+                  <a key={l} href="#" className="text-sm text-muted-foreground hover:text-white transition-colors">
+                    {l}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Navigation */}
+            <div>
+              <h4 className="text-[11px] font-tech font-bold text-white uppercase tracking-widest mb-4">Навигация</h4>
+              <ul className="space-y-2">
+                {navLinks.map((l) => (
+                  <li key={l.label}>
+                    <a href={l.href} className="text-sm text-muted-foreground hover:text-white transition-colors">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Contacts */}
+            <div>
+              <h4 className="text-[11px] font-tech font-bold text-white uppercase tracking-widest mb-4">Контакты</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>+7 (347) 272-30-00</li>
+                <li>info@npo-mb.ru</li>
+                <li>г. Уфа, ул. К. Маркса, 12/4</li>
+              </ul>
+              <h4 className="text-[11px] font-tech font-bold text-white uppercase tracking-widest mt-6 mb-3">Режим работы</h4>
+              <p className="text-sm text-muted-foreground">Пн–Пт: 09:00 – 18:00</p>
+            </div>
+
+            {/* Legal */}
+            <div>
+              <h4 className="text-[11px] font-tech font-bold text-white uppercase tracking-widest mb-4">Документы</h4>
+              <ul className="space-y-2">
+                {legalLinks.map((l) => (
+                  <li key={l.label}>
+                    <a href={l.href} className="text-sm text-muted-foreground hover:text-white transition-colors">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="py-8">
-        <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-muted-foreground">
-          <div className="flex items-center gap-3">
-            <span className="font-tech font-bold text-white text-sm">НПО «Моторы будущего»</span>
-            <span className="text-[11px] text-muted-foreground">Минобрнауки РФ</span>
-          </div>
-
-          <div className="text-center text-[11px] space-y-1">
-            <p>&copy; 2026 НПО «Моторы будущего». Все права защищены.</p>
-            <p>ИНН: XXXXXXXXXX &nbsp;|&nbsp; ОГРН: XXXXXXXXXXXXX</p>
-            <p>г. Уфа, ул. К. Маркса, 12/4</p>
-          </div>
-
-          <div className="flex gap-5">
-            {["VK", "Telegram", "НПО «МБ»"].map((l) => (
-              <a key={l} href="#" className="hover:text-white transition-colors duration-200">{l}</a>
-            ))}
+      {/* Bottom bar */}
+      <div className="border-t border-white/5 py-6">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] text-muted-foreground/60">
+            <p>&copy; 2024–2026 НПО «Моторы будущего». Все права защищены.</p>
+            <div className="flex flex-wrap gap-4 items-center">
+              <span>ИНН: XXXXXXXXXX</span>
+              <span className="hidden md:inline">|</span>
+              <span>ОГРН: XXXXXXXXXXXXX</span>
+              <span className="hidden md:inline">|</span>
+              <span>КПП: XXXXXXXXX</span>
+            </div>
+            <p>Минобрнауки РФ</p>
           </div>
         </div>
       </div>

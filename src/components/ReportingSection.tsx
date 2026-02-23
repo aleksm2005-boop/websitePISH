@@ -58,45 +58,41 @@ export default function ReportingSection() {
           ))}
         </div>
 
-        {/* Timeline */}
-        <div className="pt-16">
+        {/* Timeline — compact horizontal */}
+        <div className="pt-10">
           <motion.div
-            className="text-center mb-12"
+            className="text-center mb-8"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
             <p className="section-label">Хронология</p>
-            <h3 className="section-title text-2xl md:text-4xl">Ключевые вехи развития</h3>
+            <h3 className="section-title text-2xl md:text-3xl">Ключевые вехи</h3>
           </motion.div>
 
           <div className="relative">
-            {/* vertical line */}
-            <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white/10 hidden md:block" />
+            {/* horizontal line */}
+            <div className="absolute left-0 right-0 top-3 h-px bg-white/10 hidden md:block" />
 
-            <div className="space-y-10">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
               {milestones.map((m, i) => (
                 <motion.div
                   key={m.year}
-                  className={`flex flex-col md:flex-row gap-6 md:gap-0 items-center ${i % 2 === 0 ? "" : "md:flex-row-reverse"}`}
-                  initial={{ opacity: 0, y: 20 }}
+                  className="relative pt-8 md:pt-10"
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: i * 0.1 }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
                 >
-                  <div className={`w-full md:w-5/12 ${i % 2 === 0 ? "md:pr-12 md:text-right" : "md:pl-12"}`}>
-                    <div className="glass-card p-6">
-                      <span className="text-white text-[11px] font-tech font-bold tracking-widest">{m.year}</span>
-                      <h4 className="text-base font-bold text-white mt-1 mb-2">{m.title}</h4>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{m.text}</p>
-                    </div>
+                  {/* dot on line */}
+                  <div className="hidden md:block absolute top-0 left-1/2 -translate-x-1/2">
+                    <div className="w-3 h-3 rounded-full bg-primary border-2 border-background glow-blue" />
                   </div>
-
-                  <div className="hidden md:flex w-2/12 justify-center">
-                    <div className="w-4 h-4 rounded-full bg-primary border-4 border-background glow-blue relative z-10" />
+                  <div className="glass-card p-4">
+                    <span className="text-white text-[11px] font-tech font-bold tracking-widest">{m.year}</span>
+                    <h4 className="text-sm font-bold text-white mt-1 mb-1 leading-snug">{m.title}</h4>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{m.text}</p>
                   </div>
-
-                  <div className="hidden md:block w-5/12" />
                 </motion.div>
               ))}
             </div>

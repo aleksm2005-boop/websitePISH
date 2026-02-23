@@ -58,6 +58,9 @@ export default function ProductsSection() {
         >
           <p className="section-label">Портфель</p>
           <h2 className="section-title">Наши проекты</h2>
+          <p className="section-desc max-w-2xl mx-auto">
+            Разработка и серийное производство электрических машин для наземного транспорта, авиации и беспилотных систем
+          </p>
         </motion.div>
 
         {/* Current projects with progress bars */}

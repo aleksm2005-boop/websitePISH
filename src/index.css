@@ -135,16 +135,16 @@
 
   .btn-primary {
     @apply px-8 py-3.5 text-white font-bold text-xs tracking-widest uppercase transition-all duration-300 rounded-full;
-    background: linear-gradient(135deg, #002f55, #004a8f);
+    background: linear-gradient(to top, #004a8f, #002f55);
+    border: 1px solid rgba(255,255,255,0.25);
     box-shadow:
-      0 0 0 1px rgba(255,255,255,0.15),
       0 0 12px rgba(0,47,85,0.3),
       0 4px 20px rgba(0,0,0,0.4);
   }
   .btn-primary:hover {
-    background: linear-gradient(135deg, #004a8f, #0066cc);
+    background: linear-gradient(to top, #0066cc, #004a8f);
+    border-color: rgba(255,255,255,0.4);
     box-shadow:
-      0 0 0 1px rgba(255,255,255,0.25),
       0 0 16px rgba(0,74,143,0.4),
       0 4px 24px rgba(0,0,0,0.35);
   }

@@ -42,6 +42,9 @@ export default function PartnersSection() {
           <h2 className="section-title max-w-4xl mx-auto">
             РАСШИРЯЕМ КООПЕРАЦИОННЫЕ ЦЕПОЧКИ В ИНТЕРЕСАХ РАЗВИТИЯ СТРАНЫ
           </h2>
+          <p className="section-desc max-w-2xl mx-auto">
+            Стратегическое партнёрство с ведущими промышленными предприятиями и научными организациями России
+          </p>
         </motion.div>
       </div>
 
