@@ -58,8 +58,8 @@ export default function ContactSection() {
     `w-full bg-white/5 border ${errors[field] ? "border-red-500/60" : "border-white/10"} rounded-lg p-3.5 text-white placeholder-white/30 focus:border-primary focus:outline-none transition text-sm`;
 
   return (
-    <section id="contacts" className="py-24">
-      <div className="container mx-auto px-6">
+    <section id="contacts" className="py-12 md:py-24">
+      <div className="container mx-auto px-4 md:px-6">
         <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
@@ -130,7 +130,7 @@ export default function ContactSection() {
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col flex-1 space-y-4" noValidate>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <input name="name" value={form.name} onChange={handleChange} required
                         placeholder="Имя и фамилия *" className={inputClass("name")} />
@@ -148,7 +148,7 @@ export default function ContactSection() {
                     {errors.email && <p className="text-red-400 text-[10px] mt-1">{errors.email}</p>}
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input name="org" value={form.org} onChange={handleChange}
                       placeholder="Организация" className={inputClass("org")} />
                     <input name="position" value={form.position} onChange={handleChange}

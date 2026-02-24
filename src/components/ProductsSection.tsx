@@ -47,8 +47,8 @@ const products = [
 
 export default function ProductsSection() {
   return (
-    <section id="products" className="py-24">
-      <div className="container mx-auto px-6">
+    <section id="products" className="py-12 md:py-24">
+      <div className="container mx-auto px-4 md:px-6">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 20 }}
@@ -74,7 +74,7 @@ export default function ProductsSection() {
           <p className="text-sm font-tech text-muted-foreground uppercase tracking-widest mb-8 text-center">
             Текущие НИОКР
           </p>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             {currentProjects.map((p, i) => (
               <motion.div
                 key={p.name}
@@ -128,14 +128,14 @@ export default function ProductsSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-card/60 to-transparent" />
               </div>
 
-              <div className="md:w-7/12 p-8 md:p-12 flex flex-col justify-center">
+              <div className="md:w-7/12 p-5 md:p-12 flex flex-col justify-center">
                 <span className="text-[11px] font-bold uppercase tracking-widest text-white mb-3">
                   {p.tag}
                 </span>
                 <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">{p.name}</h3>
                 <p className="section-desc mt-0 mb-8">{p.desc}</p>
 
-                <div className="flex gap-12 mb-8">
+                <div className="flex gap-6 md:gap-12 mb-6 md:mb-8">
                   {p.stats.map((s) => (
                     <div key={s.label}>
                       <div className="text-white font-bold text-xl font-tech">{s.value}</div>
@@ -144,7 +144,7 @@ export default function ProductsSection() {
                   ))}
                 </div>
 
-                <a href="#contacts" className="btn-primary inline-block w-fit text-center">
+                <a href="#contacts" className="btn-primary inline-block w-full md:w-fit text-center">
                   Запросить спецификацию
                 </a>
               </div>

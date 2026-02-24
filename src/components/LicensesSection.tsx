@@ -20,8 +20,8 @@ const licenses = [
 
 export default function LicensesSection() {
   return (
-    <section id="licenses" className="py-24">
-      <div className="container mx-auto px-6">
+    <section id="licenses" className="py-12 md:py-24">
+      <div className="container mx-auto px-4 md:px-6">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 20 }}
@@ -36,7 +36,7 @@ export default function LicensesSection() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
           {licenses.map((lic, i) => (
             <motion.div
               key={lic.title}
@@ -61,7 +61,7 @@ export default function LicensesSection() {
               <h3 className="text-lg font-bold text-white mb-3">{lic.title}</h3>
               <p className="section-desc mt-0 text-base">{lic.desc}</p>
 
-              <a href="#contacts" className="btn-primary inline-block mt-6 text-center">
+              <a href="#contacts" className="btn-primary inline-block mt-6 text-center w-full md:w-auto">
                 Скачать документ
               </a>
             </motion.div>

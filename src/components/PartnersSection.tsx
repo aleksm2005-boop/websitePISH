@@ -29,8 +29,8 @@ export default function PartnersSection() {
   const marqueeItems = [...partners, ...partners];
 
   return (
-    <section id="partners" className="py-24 overflow-hidden">
-      <div className="container mx-auto px-6">
+    <section id="partners" className="py-12 md:py-24 overflow-hidden">
+      <div className="container mx-auto px-4 md:px-6">
         <motion.div
           className="text-center mb-14"
           initial={{ opacity: 0, y: 20 }}
@@ -71,7 +71,7 @@ export default function PartnersSection() {
       </div>
 
       {/* Cooperation types - 2x2 grid */}
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 md:px-6">
         <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
@@ -84,7 +84,7 @@ export default function PartnersSection() {
           </h3>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-4xl mx-auto">
           {cooperationTypes.map((c, i) => (
             <motion.div
               key={c.title}

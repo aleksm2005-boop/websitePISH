@@ -45,9 +45,9 @@ function LabBlock({ block, range, scrollYProgress }: {
   const opacity = useTransform(scrollYProgress, range.opacityIn, range.opacityOut);
   const y = useTransform(scrollYProgress, range.yIn, range.yOut);
   return (
-    <motion.div className="absolute inset-0 flex flex-col justify-center px-8 lg:px-16" style={{ opacity, y }}>
+    <motion.div className="absolute inset-0 flex flex-col justify-center px-4 sm:px-8 lg:px-16" style={{ opacity, y }}>
       <p className="section-label mb-8">Производство</p>
-      <h2 className="text-2xl md:text-4xl font-tech font-bold text-white mb-6">
+      <h2 className="text-xl sm:text-2xl md:text-4xl font-tech font-bold text-white mb-4 md:mb-6">
         {block.title}
       </h2>
       <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-lg">{block.desc}</p>
@@ -95,8 +95,8 @@ export default function LabsSection() {
       </div>
 
       {/* MTB subsection */}
-      <div className="py-24">
-        <div className="container mx-auto px-6">
+      <div className="py-12 md:py-24">
+        <div className="container mx-auto px-4 md:px-6">
           <motion.div
             className="flex flex-col items-center text-center"
             initial={{ opacity: 0, y: 24 }}
@@ -111,7 +111,7 @@ export default function LabsSection() {
             <p className="section-desc max-w-2xl">
               Более 200 единиц высокоточного оборудования, сертифицированные испытательные стенды и уникальные лаборатории — всё для полного цикла разработки и производства.
             </p>
-            <a href="#contacts" className="btn-primary mt-8">
+            <a href="#contacts" className="btn-primary mt-8 w-full md:w-auto text-center">
               Запросить каталог оборудования
             </a>
           </motion.div>

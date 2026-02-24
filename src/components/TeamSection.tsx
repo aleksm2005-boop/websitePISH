@@ -15,8 +15,8 @@ const competencies = [
 
 export default function TeamSection() {
   return (
-    <section id="team" className="py-24">
-      <div className="container mx-auto px-6">
+    <section id="team" className="py-12 md:py-24">
+      <div className="container mx-auto px-4 md:px-6">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 20 }}

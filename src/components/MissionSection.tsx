@@ -9,8 +9,8 @@ const metrics = [
 
 export default function MissionSection() {
   return (
-    <section id="mission" className="py-24 relative overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="mission" className="py-12 md:py-24 relative overflow-hidden">
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Heading */}
         <motion.div
           className="text-center mb-16"
@@ -36,7 +36,7 @@ export default function MissionSection() {
 
         {/* 3 metrics — text on background, dividers between */}
         <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 mb-20 divide-y-0 md:divide-x divide-white/20"
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 mb-12 md:mb-20 divide-y-0 md:divide-x divide-white/20"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}

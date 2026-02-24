@@ -29,13 +29,13 @@ export default function HeroSection() {
         <img src={motorTest} alt="Испытание двигателя" className="w-full h-full object-cover opacity-30" />
       </div>
 
-      <div className="container mx-auto px-6 relative z-20 flex flex-col items-center justify-center text-center w-full" style={{ paddingTop: "15vh", paddingBottom: "20vh" }}>
+      <div className="container mx-auto px-4 md:px-6 relative z-20 flex flex-col items-center justify-center text-center w-full" style={{ paddingTop: "15vh", paddingBottom: "20vh" }}>
         {/* H1 */}
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.15 }}
-          className="text-5xl sm:text-6xl md:text-8xl font-tech font-bold text-white leading-none mb-8 tracking-tight"
+          className="text-3xl sm:text-5xl md:text-6xl lg:text-8xl font-tech font-bold text-white leading-none mb-6 md:mb-8 tracking-tight"
         >
           СОЗДАЁМ<br />СЕРДЦЕ ТЕХНИКИ
         </motion.h1>
@@ -47,9 +47,9 @@ export default function HeroSection() {
           transition={{ duration: 0.5, delay: 0.5 }}
           className="flex items-center justify-center"
         >
-          <p className="text-white text-2xl md:text-3xl font-tech font-medium">
+          <p className="text-white text-base sm:text-xl md:text-2xl lg:text-3xl font-tech font-medium">
             {displayed}
-            <span className="inline-block w-0.5 h-7 bg-white ml-1 animate-pulse align-middle" />
+            <span className="inline-block w-0.5 h-5 md:h-7 bg-white ml-1 animate-pulse align-middle" />
           </p>
         </motion.div>
       </div>
