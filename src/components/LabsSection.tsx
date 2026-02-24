@@ -76,19 +76,44 @@ export default function LabsSection() {
   return (
     <section id="labs">
       {/* Sticky scroll collage — средняя скорость скролла */}
-      <div ref={sectionRef} className="relative" style={{ height: `${N * 64}vh` }}>
+      <div ref={sectionRef} className="relative hidden lg:block" style={{ height: `${N * 64}vh` }}>
         <div className="sticky top-0 h-screen flex overflow-hidden">
           {/* Left: animated text blocks */}
-          <div className="w-full lg:w-1/2 relative z-10 flex items-center">
+          <div className="w-1/2 relative z-10 flex items-center">
             {labBlocks.map((block, i) => (
               <LabBlock key={block.title} block={block} range={blockRanges[i]} scrollYProgress={scrollYProgress} />
             ))}
           </div>
 
           {/* Right: sticky image collage */}
-          <div className="hidden lg:block w-1/2 relative">
+          <div className="w-1/2 relative">
             {images.map((src, i) => (
               <LabImage key={i} src={src} range={blockRanges[i]} scrollYProgress={scrollYProgress} />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile: simple stacked cards with images */}
+      <div className="lg:hidden py-12">
+        <div className="container mx-auto px-4">
+          <p className="section-label text-center mb-8">Производство</p>
+          <div className="space-y-6">
+            {labBlocks.map((block, i) => (
+              <motion.div
+                key={block.title}
+                className="glass-card overflow-hidden"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+              >
+                <img src={images[i]} alt={block.title} className="w-full h-48 object-cover" />
+                <div className="p-5">
+                  <h3 className="text-lg font-tech font-bold text-white mb-2">{block.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{block.desc}</p>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
