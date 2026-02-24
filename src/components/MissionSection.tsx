@@ -36,7 +36,7 @@ export default function MissionSection() {
 
         {/* 3 metrics — text on background, dividers between */}
         <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 mb-12 md:mb-20 divide-y-0 md:divide-x divide-white/20"
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-0 mb-12 md:mb-20 md:divide-x divide-white/20"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -45,14 +45,14 @@ export default function MissionSection() {
           {metrics.map((m, i) => (
             <motion.div
               key={m.label}
-              className="py-8 md:py-0 md:px-8 flex flex-col gap-3 md:items-center md:text-center first:pt-0 last:pb-0 md:first:pl-0 md:last:pr-0"
+              className="glass-card p-4 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0 md:rounded-none md:before:hidden flex flex-col gap-2 items-center text-center md:px-8 md:first:pl-0 md:last:pr-0"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
             >
-              <div className="stat-value text-4xl">{m.value}</div>
-              <div className="text-sm text-white leading-snug">{m.label}</div>
+              <div className="stat-value text-2xl md:text-4xl">{m.value}</div>
+              <div className="text-xs md:text-sm text-white leading-snug">{m.label}</div>
             </motion.div>
           ))}
         </motion.div>
