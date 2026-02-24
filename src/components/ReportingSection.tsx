@@ -19,8 +19,8 @@ const milestones = [
 
 export default function ReportingSection() {
   return (
-    <section id="reporting" className="py-24 relative overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="reporting" className="py-12 md:py-24 relative overflow-hidden">
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Header */}
         <motion.div
           className="text-center mb-16"
@@ -37,7 +37,7 @@ export default function ReportingSection() {
         </motion.div>
 
         {/* KPI Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-20">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6 mb-12 md:mb-20">
           {kpis.map((k, i) => (
             <motion.div
               key={k.label}
@@ -74,7 +74,7 @@ export default function ReportingSection() {
             {/* horizontal line */}
             <div className="absolute left-0 right-0 top-3 h-px bg-white/10 hidden md:block" />
 
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 md:gap-4">
               {milestones.map((m, i) => (
                 <motion.div
                   key={m.year}

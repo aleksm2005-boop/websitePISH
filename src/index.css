@@ -126,7 +126,7 @@
   }
 
   .section-title {
-    @apply text-3xl md:text-5xl font-tech font-bold text-white leading-tight uppercase;
+    @apply text-2xl sm:text-3xl md:text-5xl font-tech font-bold text-white leading-tight uppercase;
   }
 
   .section-desc {

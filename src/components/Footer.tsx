@@ -21,11 +21,11 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/5 relative z-10">
       {/* Main footer */}
-      <div className="py-12">
-        <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-4 gap-10">
+      <div className="py-8 md:py-12">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
             {/* Brand */}
-            <div className="md:col-span-1">
+            <div className="col-span-2 md:col-span-1">
               <span className="font-tech font-bold text-white text-base tracking-wide block mb-4">
                 НПО «Моторы будущего»
               </span>
@@ -85,8 +85,8 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/5 py-6">
-        <div className="container mx-auto px-6">
+      <div className="border-t border-white/5 py-4 md:py-6">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-[11px] text-muted-foreground/60">
             <p>&copy; 2024–2026 НПО «Моторы будущего». Все права защищены.</p>
             <div className="flex flex-wrap gap-4 items-center">
