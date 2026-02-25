@@ -45,7 +45,7 @@ export default function MissionSection() {
           {metrics.map((m, i) => (
             <motion.div
               key={m.label}
-              className="glass-card p-4 border border-white/10 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0 md:rounded-none md:before:hidden flex flex-col gap-1.5 items-center text-center md:gap-2 md:px-8 md:first:pl-0 md:last:pr-0"
+              className="metric-card-mobile glass-card p-4 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0 md:rounded-none md:before:hidden flex flex-col gap-1.5 items-center text-center md:gap-2 md:px-8 md:first:pl-0 md:last:pr-0"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
