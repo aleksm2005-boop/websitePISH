@@ -180,6 +180,15 @@
       -6px 6px 16px rgba(255,255,255,0.08),
       6px 6px 16px rgba(255,255,255,0.12);
   }
+
+  .metric-card-mobile {
+    border: 1px solid rgba(255,255,255,0.18) !important;
+  }
+  @media (min-width: 768px) {
+    .metric-card-mobile {
+      border: 0 !important;
+    }
+  }
 }
 
 @keyframes marquee {
