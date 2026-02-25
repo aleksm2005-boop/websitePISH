@@ -45,14 +45,14 @@ export default function MissionSection() {
           {metrics.map((m, i) => (
             <motion.div
               key={m.label}
-              className="glass-card p-3 border-white/10 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0 md:rounded-none md:before:hidden flex flex-col gap-1 items-center text-center md:gap-2 md:px-8 md:first:pl-0 md:last:pr-0"
+              className="glass-card p-4 border border-white/10 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0 md:rounded-none md:before:hidden flex flex-col gap-1.5 items-center text-center md:gap-2 md:px-8 md:first:pl-0 md:last:pr-0"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
             >
-              <div className="stat-value text-2xl md:text-4xl">{m.value}</div>
-              <div className="text-xs md:text-sm text-white leading-snug">{m.label}</div>
+              <div className="font-tech font-bold text-white text-xl md:text-4xl">{m.value}</div>
+              <div className="text-[11px] md:text-sm text-white/80 leading-snug">{m.label}</div>
             </motion.div>
           ))}
         </motion.div>

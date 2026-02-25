@@ -93,12 +93,27 @@ export default function Navbar() {
           >
             <div className="px-6 py-4 flex flex-col gap-3">
               {navLinks.map((l) => (
-                <a key={l.href} href={l.href} onClick={() => setOpen(false)}
+                <a key={l.href} href={l.href} onClick={(e) => {
+                  e.preventDefault();
+                  setOpen(false);
+                  setTimeout(() => {
+                    const id = l.href.replace('#', '');
+                    const el = document.getElementById(id);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }, 300);
+                }}
                   className="text-sm font-bold uppercase tracking-wider text-white hover:text-white transition">
                   {l.label}
                 </a>
               ))}
-              <a href="#contacts" onClick={() => setOpen(false)} className="btn-primary text-center mt-2">
+              <a href="#contacts" onClick={(e) => {
+                e.preventDefault();
+                setOpen(false);
+                setTimeout(() => {
+                  const el = document.getElementById('contacts');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }, 300);
+              }} className="btn-primary text-center mt-2">
                 Связаться с нами
               </a>
             </div>
