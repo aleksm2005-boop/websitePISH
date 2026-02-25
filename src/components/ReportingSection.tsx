@@ -23,7 +23,7 @@ export default function ReportingSection() {
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Header */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-8 md:mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -41,13 +41,13 @@ export default function ReportingSection() {
           {kpis.map((k, i) => (
             <motion.div
               key={k.label}
-              className="glass-card p-6 text-center"
+              className="glass-card p-4 md:p-6 text-center"
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
             >
-              <div className="text-3xl md:text-4xl font-tech font-bold text-white mb-1">
+              <div className="text-2xl md:text-4xl font-tech font-bold text-white mb-1">
                 {k.value}
               </div>
               <div className="text-xs font-tech text-muted-foreground uppercase tracking-widest mb-2">

@@ -13,7 +13,7 @@ export default function MissionSection() {
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         {/* Heading */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-8 md:mb-16"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -45,7 +45,7 @@ export default function MissionSection() {
           {metrics.map((m, i) => (
             <motion.div
               key={m.label}
-              className="glass-card p-4 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0 md:rounded-none md:before:hidden flex flex-col gap-2 items-center text-center md:px-8 md:first:pl-0 md:last:pr-0"
+              className="glass-card p-3 border-white/10 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0 md:rounded-none md:before:hidden flex flex-col gap-1 items-center text-center md:gap-2 md:px-8 md:first:pl-0 md:last:pr-0"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

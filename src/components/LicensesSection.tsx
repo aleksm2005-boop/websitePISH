@@ -23,7 +23,7 @@ export default function LicensesSection() {
     <section id="licenses" className="py-12 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-8 md:mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -40,28 +40,26 @@ export default function LicensesSection() {
           {licenses.map((lic, i) => (
             <motion.div
               key={lic.title}
-              className="glass-card p-8"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.12 }}
+              className="glass-card p-5 md:p-8 relative group"
             >
-              {/* Document icon */}
-              <div className="mb-6">
-                <div className="w-16 h-20 border border-white/10 rounded-lg bg-white/5 flex flex-col items-center justify-center gap-2">
-                  <svg className="w-6 h-6 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
+              {/* Document icon as clickable link on mobile, static on desktop */}
+              <a href="#contacts" className="md:pointer-events-none">
+                <div className="mb-4 md:mb-6">
+                  <div className="w-14 h-18 md:w-16 md:h-20 border border-white/10 rounded-lg bg-white/5 flex flex-col items-center justify-center gap-2 group-hover:border-white/20 transition-colors">
+                    <svg className="w-5 h-5 md:w-6 md:h-6 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  </div>
                 </div>
-              </div>
 
-              <span className="text-[11px] font-tech font-bold uppercase tracking-widest text-white mb-2 block">
-                {lic.subtitle}
-              </span>
-              <h3 className="text-lg font-bold text-white mb-3">{lic.title}</h3>
-              <p className="section-desc mt-0 text-base">{lic.desc}</p>
+                <span className="text-[11px] font-tech font-bold uppercase tracking-widest text-white mb-1 md:mb-2 block">
+                  {lic.subtitle}
+                </span>
+                <h3 className="text-base md:text-lg font-bold text-white mb-2 md:mb-3">{lic.title}</h3>
+                <p className="section-desc mt-0 text-sm md:text-base">{lic.desc}</p>
+              </a>
 
-              <a href="#contacts" className="btn-primary inline-block mt-6 text-center w-full md:w-auto">
+              <a href="#contacts" className="btn-primary hidden md:inline-block mt-6 text-center w-auto">
                 Скачать документ
               </a>
             </motion.div>

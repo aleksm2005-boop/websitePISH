@@ -73,7 +73,7 @@ export default function PartnersSection() {
       {/* Cooperation types - 2x2 grid */}
       <div className="container mx-auto px-4 md:px-6">
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-6 md:mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -88,14 +88,14 @@ export default function PartnersSection() {
           {cooperationTypes.map((c, i) => (
             <motion.div
               key={c.title}
-              className="glass-card p-10 text-center"
+              className="glass-card p-5 md:p-10 text-center"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              <h4 className="text-xl md:text-2xl font-bold text-white mb-4">{c.title}</h4>
-              <p className="section-desc mt-0">{c.desc}</p>
+              <h4 className="text-lg md:text-2xl font-bold text-white mb-2 md:mb-4">{c.title}</h4>
+              <p className="section-desc mt-0 text-sm md:text-base">{c.desc}</p>
             </motion.div>
           ))}
         </div>
