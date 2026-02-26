@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import motorTest from "@/assets/motor-test.jpg";
 
-const SUBTITLE = "Научно-производственное объединение «Моторы будущего»";
+const SUBTITLE = "НПО «Моторы будущего» — новая ветвь развития";
 
 export default function HeroSection() {
   const [displayed, setDisplayed] = useState("");
