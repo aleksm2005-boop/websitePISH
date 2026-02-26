@@ -97,7 +97,7 @@ export default function LabsSection() {
       {/* Mobile: simple stacked cards with images */}
       <div className="lg:hidden py-12">
         <div className="container mx-auto px-4">
-          <p className="section-label text-center mb-8">Производство</p>
+          <h2 className="section-title text-center mb-8">ПРОИЗВОДСТВО</h2>
           <div className="space-y-6">
             {labBlocks.map((block, i) => (
               <motion.div

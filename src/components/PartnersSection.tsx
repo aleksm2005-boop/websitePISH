@@ -1,9 +1,33 @@
 import { motion } from "framer-motion";
+import logoUzga from "@/assets/partners/uzga.png";
+import logoBesk from "@/assets/partners/besk.png";
+import logoBgk from "@/assets/partners/bgk.png";
+import logoSukhoi from "@/assets/partners/sukhoi.png";
+import logoKamaz from "@/assets/partners/kamaz.png";
+import logoCiam from "@/assets/partners/ciam.png";
+import logoRostec from "@/assets/partners/rostec.png";
+import logoVegagaz from "@/assets/partners/vegagaz.png";
 
-const partners = [
-  "КамАЗ", "ОДК", "Ростех", "Газпром", "Минобрнауки РФ",
-  "МФТИ", "УЗГА", "ФПИ", "РЖД", "Роскосмос",
-  "АО «Авиаагрегат»", "УГАТУ", "НПО «Сатурн»", "УралВагонЗавод",
+const partners: { name: string; logo?: string }[] = [
+  { name: "КамАЗ", logo: logoKamaz },
+  { name: "Ростех", logo: logoRostec },
+  { name: "УЗГА", logo: logoUzga },
+  { name: "АО «БЭСК»", logo: logoBesk },
+  { name: "БГК", logo: logoBgk },
+  { name: "Сухой", logo: logoSukhoi },
+  { name: "ЦИАМ", logo: logoCiam },
+  { name: "Вега-Газ", logo: logoVegagaz },
+  { name: "ОДК" },
+  { name: "Газпром" },
+  { name: "Минобрнауки РФ" },
+  { name: "МФТИ" },
+  { name: "ФПИ" },
+  { name: "РЖД" },
+  { name: "Роскосмос" },
+  { name: "АО «Авиаагрегат»" },
+  { name: "УГАТУ" },
+  { name: "НПО «Сатурн»" },
+  { name: "УралВагонЗавод" },
 ];
 
 const cooperationTypes = [
@@ -55,15 +79,22 @@ export default function PartnersSection() {
 
         <div
           className="flex gap-6"
-          style={{ animation: "marquee 28s linear infinite", width: "max-content" }}
+          style={{ animation: "marquee 40s linear infinite", width: "max-content" }}
         >
-          {marqueeItems.map((name, i) => (
+          {marqueeItems.map((p, i) => (
             <div
-              key={`${name}-${i}`}
-              className="flex-shrink-0 h-20 px-10 glass-card flex items-center justify-center"
+              key={`${p.name}-${i}`}
+              className="flex-shrink-0 h-20 px-8 glass-card flex items-center justify-center gap-3"
             >
+              {p.logo && (
+                <img
+                  src={p.logo}
+                  alt={p.name}
+                  className="h-10 w-auto object-contain brightness-0 invert opacity-80"
+                />
+              )}
               <span className="font-tech font-bold text-base text-white hover:text-white transition-colors tracking-wider whitespace-nowrap">
-                {name}
+                {p.name}
               </span>
             </div>
           ))}
