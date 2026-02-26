@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import motorDisk1 from "@/assets/motor-disk1.jpg";
 import motorDisk2 from "@/assets/motor-disk2.jpg";
 import motorCoil  from "@/assets/motor-coil.jpg";
+import AirplaneDiagram from "./AirplaneDiagram";
 
 const currentProjects = [
   { name: "Тяговый привод ЭП-110", stage: "Изготовление", progress: 65, glowColor: "rgba(59,130,246,0.5)" },
@@ -62,6 +63,9 @@ export default function ProductsSection() {
             Разработка и серийное производство электрических машин для наземного транспорта, авиации и беспилотных систем
           </p>
         </motion.div>
+
+        {/* Airplane diagram */}
+        <AirplaneDiagram />
 
         {/* Current projects with progress bars */}
         <motion.div
